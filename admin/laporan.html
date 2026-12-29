@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan | Kos Borneo Admin</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <!-- Navbar dan offcanvas diadaptasi dari dokumentasi Bootstrap 5.3. -->
+  <nav class="navbar navbar-expand-lg admin-navbar border-bottom sticky-top" aria-label="Navigasi atas">
+    <div class="container-fluid px-3 px-lg-4 gap-2">
+      <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar">Menu</button>
+      <a class="navbar-brand fw-bold me-auto" href="index.html">kos borneo<span>.</span> <small class="brand-admin">admin</small></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navAdmin" aria-controls="navAdmin" aria-expanded="false" aria-label="Buka menu akun"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse flex-grow-0" id="navAdmin">
+        <ul class="navbar-nav align-items-lg-center gap-lg-3">
+          <li class="nav-item"><button class="btn btn-outline-secondary btn-sm" type="button" id="toggle-tema" aria-pressed="false">Mode gelap</button></li>
+          <li class="nav-item"><a class="nav-link" href="data.html">Belum lunas <span class="badge text-bg-warning" id="notif">0</span></a></li>
+          <li class="nav-item dropdown"><button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="../index.html">Lihat website</a></li><li><a class="dropdown-item" href="laporan.html">Laporan</a></li></ul></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container-fluid">
+    <div class="row admin-layout">
+      <aside class="col-lg-2 p-0 sidebar-column">
+        <div class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebar" role="region" aria-labelledby="sidebar-title">
+          <div class="offcanvas-header"><h2 class="offcanvas-title fs-5" id="sidebar-title">Navigasi admin</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Tutup navigasi"></button></div>
+          <div class="offcanvas-body flex-column p-3">
+            <nav class="nav nav-pills flex-column gap-2" aria-label="Navigasi dashboard"><a class="nav-link" href="index.html">Ringkasan</a><a class="nav-link" href="data.html">Data penghuni</a><a class="nav-link active" href="laporan.html" aria-current="page">Laporan</a><a class="nav-link mt-4 border-top pt-3" href="../index.html">Kembali ke website</a></nav>
+          </div>
+        </div>
+      </aside>
+      <main class="col-lg-10 px-3 px-lg-4 py-4" id="konten">
+        
+<div class="page-title mb-4"><div><h1 class="h3 mb-2">Laporan hunian dan sewa</h1><p class="text-secondary mb-0">Rekap dari data penghuni pada browser ini.</p></div><a class="btn btn-outline-primary" href="data.html">Lihat data penghuni</a></div>
+<div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+<div class="col"><div class="card h-100 stat-card"><div class="card-body"><h2 class="h6 text-secondary">Total tagihan</h2><p id="total-tagihan" class="stat-value mb-1">0</p><small class="text-secondary">Tarif seluruh penghuni</small></div></div></div><div class="col"><div class="card h-100 stat-card"><div class="card-body"><h2 class="h6 text-secondary">Pembayaran lunas</h2><p id="lunas-rp" class="stat-value mb-1">0</p><small class="text-secondary">Berdasarkan status lunas</small></div></div></div><div class="col"><div class="card h-100 stat-card"><div class="card-body"><h2 class="h6 text-secondary">Belum diterima</h2><p id="tunggakan-rp" class="stat-value mb-1">0</p><small class="text-secondary">Status menunggu / belum bayar</small></div></div></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-lg-7"><section class="card h-100"><div class="card-body"><h2 class="h5">Rekap per tipe kamar</h2><div class="table-responsive" role="region" aria-label="Rekap per tipe kamar" tabindex="0"><table class="table align-middle"><caption>Rekap keterisian dan kapasitas kamar</caption><thead><tr><th scope="col">Tipe</th><th scope="col">Total</th><th scope="col">Terisi</th><th scope="col">Kosong</th><th scope="col">Tagihan</th></tr></thead><tbody id="rekap-tipe"></tbody></table></div></div></section></div>
+  <div class="col-lg-5"><section class="card h-100"><div class="card-body"><h2 class="h5">Status pembayaran</h2><p class="text-secondary small">Jumlah penghuni pada setiap status.</p><div id="grafik-status" class="chart-wrap"></div><p id="ringkasan-status" class="small text-secondary mb-0"></p></div></section></div>
+</div>
+<section class="card"><div class="card-body"><h2 class="h5">Catatan laporan</h2><p class="mb-0">Jumlah tagihan dihitung dari tarif bulanan penghuni aktif, bukan riwayat transaksi bank. Seluruh data adalah simulasi front-end dan tidak terhubung dengan server.</p></div></section>
+
+      </main>
+    </div>
+  </div>
+</body>
+</html>

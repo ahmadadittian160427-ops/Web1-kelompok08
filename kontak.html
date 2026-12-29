@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kos Borneo — contoh portal informasi hunian mahasiswa putra di Banjarbaru.">
+  <title>Kontak | Kos Borneo</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="index.html"><span class="brand-mark">KB</span><span>kos borneo<span class="brand-dot">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-utama">Menu</button>
+      <nav id="menu-utama" class="nav-links" aria-label="Navigasi utama"><a href="index.html">Beranda</a><a href="tentang.html">Tentang</a><a href="kamar.html">Kamar</a><a href="kontak.html" aria-current="page">Kontak</a></nav>
+      <a href="kontak.html" class="button nav-cta">Jadwalkan survei</a>
+    </div>
+  </header>
+  <main id="konten">
+
+  <section class="page-intro container"><p class="eyebrow">KONTAK</p><h1>Jadwalkan survei kamar.</h1><p>Kenali pilihan kamar melalui simulasi pengajuan kunjungan.</p></section>
+  <section class="container section first-section contact-grid"><div>
+    <h2>Informasi kos</h2><dl class="contact-info"><dt>Lokasi</dt><dd>Banjarbaru, Kalimantan Selatan<br>Alamat fiktif (bukan lokasi usaha nyata)</dd><dt>Jenis hunian</dt><dd>Kos khusus putra</dd><dt>Jam survei (simulasi)</dt><dd>Senin–Sabtu, 09.00–17.00</dd><dt>Email contoh</dt><dd>pengelola@kosborneo.example</dd></dl>
+    <p class="subtle">Website ini adalah proyek pembelajaran. Jangan memasukkan data pribadi asli.</p></div>
+    <form id="form-survei" class="contact-form" novalidate>
+      <h2>Formulir survei</h2>
+      <label for="nama">Nama (fiktif)</label><input id="nama" name="nama" type="text" required maxlength="60" placeholder="Contoh: Calon Penghuni 01">
+      <label for="email">Email (fiktif)</label><input id="email" name="email" type="email" required placeholder="contoh@example.com">
+      <label for="telepon">Nomor telepon (fiktif)</label><input id="telepon" name="telepon" type="tel" pattern="[0-9]{8,15}" required placeholder="000000000000">
+      <label for="tipe">Tipe kamar</label><select id="tipe" name="tipe" required><option value="">Pilih tipe</option><option value="reguler">Reguler</option><option value="kipas">Kipas</option><option value="ac">AC</option></select>
+      <label for="tanggal">Tanggal survei</label><input id="tanggal" name="tanggal" type="date" required>
+      <label for="pesan">Catatan (opsional)</label><textarea id="pesan" name="pesan" rows="3" maxlength="200"></textarea>
+      <button type="submit" class="button">Kirim simulasi</button>
+      <p id="pesan-form" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><a class="brand footer-brand" href="index.html">kos borneo<span class="brand-dot">.</span></a><p>Hunian khusus putra di Banjarbaru.</p></div>
+      <div><strong>Jelajahi</strong><a href="tentang.html">Tentang kos</a><a href="kamar.html">Pilihan kamar</a><a href="kontak.html">Kontak & survei</a></div>
+      <div><strong>Pengelola</strong><a href="admin/index.html">Dashboard admin</a><p>Proyek fiktif Kelompok 08 · Pemrograman Web 1</p></div>
+    </div>
+    <div class="container footer-bottom"><span>© Kos Borneo</span><span>Ilustrasi properti dan data simulasi untuk tugas kuliah.</span></div>
+  </footer>
+</body>
+</html>

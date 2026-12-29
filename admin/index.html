@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ringkasan | Kos Borneo Admin</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <!-- Navbar dan offcanvas diadaptasi dari dokumentasi Bootstrap 5.3. -->
+  <nav class="navbar navbar-expand-lg admin-navbar border-bottom sticky-top" aria-label="Navigasi atas">
+    <div class="container-fluid px-3 px-lg-4 gap-2">
+      <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar">Menu</button>
+      <a class="navbar-brand fw-bold me-auto" href="index.html">kos borneo<span>.</span> <small class="brand-admin">admin</small></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navAdmin" aria-controls="navAdmin" aria-expanded="false" aria-label="Buka menu akun"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse flex-grow-0" id="navAdmin">
+        <ul class="navbar-nav align-items-lg-center gap-lg-3">
+          <li class="nav-item"><button class="btn btn-outline-secondary btn-sm" type="button" id="toggle-tema" aria-pressed="false">Mode gelap</button></li>
+          <li class="nav-item"><a class="nav-link" href="data.html">Belum lunas <span class="badge text-bg-warning" id="notif">0</span></a></li>
+          <li class="nav-item dropdown"><button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="../index.html">Lihat website</a></li><li><a class="dropdown-item" href="laporan.html">Laporan</a></li></ul></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container-fluid">
+    <div class="row admin-layout">
+      <aside class="col-lg-2 p-0 sidebar-column">
+        <div class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebar" role="region" aria-labelledby="sidebar-title">
+          <div class="offcanvas-header"><h2 class="offcanvas-title fs-5" id="sidebar-title">Navigasi admin</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Tutup navigasi"></button></div>
+          <div class="offcanvas-body flex-column p-3">
+            <nav class="nav nav-pills flex-column gap-2" aria-label="Navigasi dashboard"><a class="nav-link active" href="index.html" aria-current="page">Ringkasan</a><a class="nav-link" href="data.html">Data penghuni</a><a class="nav-link" href="laporan.html">Laporan</a><a class="nav-link mt-4 border-top pt-3" href="../index.html">Kembali ke website</a></nav>
+          </div>
+        </div>
+      </aside>
+      <main class="col-lg-10 px-3 px-lg-4 py-4" id="konten">
+        
+<div class="page-title mb-4"><div><h1 class="h3 mb-2">Ringkasan hunian</h1><p class="text-secondary mb-0">Pantau kamar dan pembayaran sewa Kos Borneo.</p></div><a class="btn btn-primary" href="data.html">Kelola penghuni</a></div>
+<div class="row row-cols-2 row-cols-xl-4 g-3 mb-4">
+<div class="col"><div class="card h-100 stat-card"><div class="card-body"><h2 class="h6 text-secondary">Total kamar</h2><p id="total-kamar" class="stat-value mb-1">0</p><small class="text-secondary">Kapasitas kos</small></div></div></div><div class="col"><div class="card h-100 stat-card"><div class="card-body"><h2 class="h6 text-secondary">Kamar terisi</h2><p id="terisi" class="stat-value mb-1">0</p><small class="text-secondary">Penghuni aktif</small></div></div></div><div class="col"><div class="card h-100 stat-card"><div class="card-body"><h2 class="h6 text-secondary">Kamar kosong</h2><p id="kosong" class="stat-value mb-1">0</p><small class="text-secondary">Tersedia untuk disewa</small></div></div></div><div class="col"><div class="card h-100 stat-card"><div class="card-body"><h2 class="h6 text-secondary">Belum lunas</h2><p id="belum" class="stat-value mb-1">0</p><small class="text-secondary">Status pembayaran</small></div></div></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-xl-7"><section class="card h-100"><div class="card-body"><h2 class="h5">Ketersediaan kamar</h2><p class="text-secondary small">12 kamar berdasarkan data penghuni saat ini.</p><div id="denah" class="row row-cols-3 row-cols-md-4 g-2"></div><p class="small mt-3 mb-0 text-secondary">Status terisi dan kosong tercantum pada setiap kamar.</p></div></section></div>
+  <div class="col-xl-5"><section class="card h-100"><div class="card-body"><h2 class="h5">Tagihan belum lunas</h2><p class="text-secondary small">Daftar penghuni yang masih memiliki tagihan.</p><ul class="list-group list-group-flush" id="tagihan"></ul></div></section></div>
+</div>
+<section class="card"><div class="card-body"><h2 class="h5">Tingkat hunian</h2><div class="d-flex justify-content-between"><p class="mb-2">Kamar terisi</p><strong id="persen">0%</strong></div><div id="grafik-hunian" class="chart-wrap"></div><p id="ringkasan-hunian" class="small text-secondary mb-0"></p><a href="laporan.html" class="btn btn-outline-primary mt-3 btn-sm">Lihat laporan</a></div></section>
+
+      </main>
+    </div>
+  </div>
+</body>
+</html>

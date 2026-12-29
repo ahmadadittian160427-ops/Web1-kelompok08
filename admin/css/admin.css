@@ -1,0 +1,136 @@
+/* Variabel Bootstrap disesuaikan dengan warna identitas Kos Borneo. */
+:root {
+  --bs-primary: #26382e;
+  --bs-primary-rgb: 38, 56, 46;
+  --bs-body-font-family: "Segoe UI", Arial, sans-serif;
+  --bs-body-bg: #f5f3ed;
+  --bs-body-color: #262c27;
+  --bs-border-color: #d9ddd5;
+  --bs-link-color: #26382e;
+  --bs-link-hover-color: #45614d;
+}
+.btn-primary {
+  --bs-btn-bg: #26382e; --bs-btn-border-color: #26382e;
+  --bs-btn-hover-bg: #3c5544; --bs-btn-hover-border-color: #3c5544;
+  --bs-btn-active-bg: #18291e; --bs-btn-active-border-color: #18291e;
+}
+.btn-outline-primary {
+  --bs-btn-color: #26382e; --bs-btn-border-color: #26382e;
+  --bs-btn-hover-bg: #26382e; --bs-btn-hover-border-color: #26382e;
+  --bs-btn-active-bg: #26382e; --bs-btn-active-border-color: #26382e;
+}
+.admin-navbar { background: #fffefb; min-height: 66px; }
+.navbar-brand { letter-spacing: -.06em; color: #26382e; }
+.navbar-brand > span { color: #a66b47; }
+.brand-admin { letter-spacing: 0; font-size: .68rem; color: #667168; }
+.admin-layout { min-height: calc(100vh - 66px); }
+.sidebar-column { background: #fffefb; border-right: 1px solid #d9ddd5; }
+.sidebar { background: #fffefb; --bs-offcanvas-width: 252px; }
+.sidebar .nav { --bs-nav-link-color: #37473d; --bs-nav-link-hover-color: #26382e; }
+.sidebar .nav-pills { --bs-nav-pills-link-active-bg: #26382e; }
+.sidebar .nav-link:not(.active):hover { background: #e9ebe3; }
+.card { --bs-card-bg: #fffefb; --bs-card-border-color: #d9ddd5; --bs-card-border-radius: .4rem; }
+.stat-value { font-weight: 650; font-size: clamp(1.2rem,2.1vw,1.85rem); color: #26382e; overflow-wrap: anywhere; }
+.page-title { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.room-slot { background: #eef2e8; border: 1px solid #c9d4c7; border-radius: 4px; padding: 10px 7px; text-align: center; min-height: 73px; }
+.room-slot.empty { background: #f5f3ed; border-color: #d9ddd5; }
+.room-slot strong, .room-slot small { display: block; }
+.progress-bar { background-color: #42624c; }
+.table { --bs-table-bg: #fffefb; }
+.table td,.table th { white-space: nowrap; }
+.table caption { color: #616c64; font-size: .8rem; }
+.skip-link { position: absolute; top: -100px; left: 8px; z-index: 1100; background: white; padding: 10px; }
+.skip-link:focus { top: 8px; }
+:focus-visible { outline: 2px solid #a66b47; outline-offset: 2px; }
+.status-line { margin-bottom: 18px; }
+@media (max-width: 991.98px) {
+ .sidebar-column { border: 0; }
+}
+@media (max-width: 575px) {
+  .page-title { flex-direction: column; align-items: flex-start; }
+  .card-body { padding: .85rem; }
+  .navbar-brand { font-size: 1.05rem; }
+  .stat-value { font-size: 1.2rem; }
+}
+/* Warna teks sekunder digelapkan agar memenuhi kontras pada latar krem. */
+:root { --bs-secondary-rgb: 85, 94, 88; --bs-secondary-color: #555e58; }
+
+/* Bonus V2: header tabel sebagai tombol yang dapat difokuskan. */
+.sort-button {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 0; padding: 5px 0; background: transparent;
+  color: inherit; font: inherit; font-weight: 600; text-align: left;
+}
+.sort-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sort-indicator { font-weight: 400; color: var(--bs-secondary-color); }
+th[aria-sort] .sort-indicator { color: var(--bs-body-color); font-weight: 700; }
+
+/* Grafik SVG memiliki warna yang sesuai untuk kedua tema. */
+:root {
+  --chart-track: #e3e8e1;
+  --chart-green: #426c4d;
+  --chart-muted: #87948a;
+  --chart-yellow: #a87a24;
+  --chart-red: #aa534d;
+}
+.chart-wrap { width: 100%; max-width: 520px; margin: 12px 0; }
+.grafik-svg { display: block; width: 100%; height: auto; }
+.chart-label, .chart-value { fill: currentColor; font-size: 13px; }
+.chart-value { font-weight: 650; }
+.chart-track { fill: var(--chart-track); }
+.chart-green { fill: var(--chart-green); }
+.chart-muted { fill: var(--chart-muted); }
+.chart-yellow { fill: var(--chart-yellow); }
+.chart-red { fill: var(--chart-red); }
+
+/* Bonus V2: mode gelap Bootstrap, tanpa mengubah website publik. */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #19221c;
+  --bs-body-color: #edf0eb;
+  --bs-secondary-color: #bac8bd;
+  --bs-secondary-rgb: 186, 200, 189;
+  --bs-border-color: #43554a;
+  --bs-primary: #accbb1;
+  --bs-primary-rgb: 172, 203, 177;
+  --bs-link-color: #c5dec8;
+  --bs-link-hover-color: #e5f1e5;
+  --chart-track: #36473b;
+  --chart-green: #81b28c;
+  --chart-muted: #9dada3;
+  --chart-yellow: #d6a34a;
+  --chart-red: #e18e84;
+}
+[data-bs-theme="dark"] .admin-navbar,
+[data-bs-theme="dark"] .sidebar-column,
+[data-bs-theme="dark"] .sidebar { background: #222e26; border-color: var(--bs-border-color); }
+[data-bs-theme="dark"] .navbar-brand,
+[data-bs-theme="dark"] .stat-value { color: #d7e8d8; }
+[data-bs-theme="dark"] .brand-admin { color: #bac8bd; }
+[data-bs-theme="dark"] .brand-dot,
+[data-bs-theme="dark"] .navbar-brand > span { color: #d6a37f; }
+[data-bs-theme="dark"] .sidebar .nav { --bs-nav-link-color: #d4e1d5; --bs-nav-link-hover-color: #fff; }
+[data-bs-theme="dark"] .sidebar .nav-pills { --bs-nav-pills-link-active-bg: #45654c; }
+[data-bs-theme="dark"] .sidebar .nav-link:not(.active):hover { background: #35463a; }
+[data-bs-theme="dark"] .card { --bs-card-bg: #222e26; --bs-card-border-color: #43554a; }
+[data-bs-theme="dark"] .table { --bs-table-bg: #222e26; --bs-table-color: #edf0eb; --bs-table-border-color: #43554a; }
+[data-bs-theme="dark"] .table caption { color: #bac8bd; }
+[data-bs-theme="dark"] .room-slot { background: #344b38; border-color: #54765b; }
+[data-bs-theme="dark"] .room-slot.empty { background: #29352d; border-color: #43554a; }
+[data-bs-theme="dark"] .btn-primary {
+  --bs-btn-bg: #45654c; --bs-btn-border-color: #65886b;
+  --bs-btn-hover-bg: #527d5b; --bs-btn-hover-border-color: #7fa887;
+  --bs-btn-active-bg: #36543e; --bs-btn-active-border-color: #65886b;
+}
+[data-bs-theme="dark"] .btn-outline-primary {
+  --bs-btn-color: #c5dec8; --bs-btn-border-color: #96b99e;
+  --bs-btn-hover-bg: #45654c; --bs-btn-hover-border-color: #96b99e;
+  --bs-btn-active-bg: #36543e; --bs-btn-active-border-color: #96b99e;
+}
+[data-bs-theme="dark"] .btn-outline-secondary {
+  --bs-btn-color: #d2ddd3; --bs-btn-border-color: #84998a;
+  --bs-btn-hover-bg: #4b6150; --bs-btn-hover-border-color: #84998a;
+  --bs-btn-active-bg: #3a4e3e; --bs-btn-active-border-color: #84998a;
+}
+[data-bs-theme="dark"] .btn-outline-danger { --bs-btn-color: #f3a39b; --bs-btn-border-color: #e18e84; }
+[data-bs-theme="dark"] .skip-link { background: #222e26; color: #edf0eb; }
+[data-bs-theme="dark"] :focus-visible { outline-color: #e1b28c; }
