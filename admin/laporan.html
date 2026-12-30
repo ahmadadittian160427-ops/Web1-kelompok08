@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/admin.css" />
     <script src="vendor/bootstrap.bundle.min.js" defer></script>
     <script src="js/data.js" defer></script>
+    <script src="js/laporan.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#konten">Lewati ke konten</a>
@@ -170,7 +171,18 @@
             <div class="col-lg-7">
               <section class="card h-100">
                 <div class="card-body">
-                  <h2 class="h5">Rekap per tipe kamar</h2>
+                  <div
+                    class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3"
+                  >
+                    <h2 class="h5 mb-0">Rekap per tipe kamar</h2>
+                    <button
+                      type="button"
+                      class="btn btn-outline-primary btn-sm"
+                      id="unduh-laporan"
+                    >
+                      Unduh CSV
+                    </button>
+                  </div>
                   <div
                     class="table-responsive"
                     role="region"
