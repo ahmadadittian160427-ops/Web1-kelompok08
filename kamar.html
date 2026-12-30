@@ -1,51 +1,188 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kos Borneo — contoh portal informasi hunian mahasiswa putra di Banjarbaru.">
-  <title>Kamar | Kos Borneo</title>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/main.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#konten">Lewati ke konten</a>
-  <header class="site-header">
-    <div class="container navbar">
-      <a class="brand" href="index.html"><span class="brand-mark">KB</span><span>kos borneo<span class="brand-dot">.</span></span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-utama">Menu</button>
-      <nav id="menu-utama" class="nav-links" aria-label="Navigasi utama"><a href="index.html">Beranda</a><a href="tentang.html">Tentang</a><a href="kamar.html" aria-current="page">Kamar</a><a href="kontak.html">Kontak</a></nav>
-      <a href="kontak.html" class="button nav-cta">Jadwalkan survei</a>
-    </div>
-  </header>
-  <main id="konten">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Kos Borneo — contoh portal informasi hunian mahasiswa putra di Banjarbaru."
+    />
+    <title>Kamar | Kos Borneo</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#konten">Lewati ke konten</a>
+    <header class="site-header">
+      <div class="container navbar">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">KB</span
+          ><span>kos borneo<span class="brand-dot">.</span></span></a
+        >
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-utama"
+        >
+          Menu
+        </button>
+        <nav id="menu-utama" class="nav-links" aria-label="Navigasi utama">
+          <a href="index.html">Beranda</a><a href="tentang.html">Tentang</a
+          ><a href="kamar.html" aria-current="page">Kamar</a
+          ><a href="kontak.html">Kontak</a>
+        </nav>
+        <a href="kontak.html" class="button nav-cta">Jadwalkan survei</a>
+      </div>
+    </header>
+    <main id="konten">
+      <section class="page-intro container">
+        <p class="eyebrow">KATALOG KAMAR</p>
+        <h1>Pilih kamar yang pas.</h1>
+        <p>Temukan tipe kamar yang sesuai kebutuhan dan anggaranmu.</p>
+      </section>
+      <section class="container section first-section">
+        <div class="filter-bar">
+          <div>
+            <label for="filter-kamar">Tipe kamar</label
+            ><select id="filter-kamar">
+              <option value="semua">Semua tipe</option>
+              <option value="reguler">Reguler</option>
+              <option value="kipas">Kipas</option>
+              <option value="ac">AC</option>
+            </select>
+          </div>
+          <p id="hasil-filter" aria-live="polite">3 tipe kamar ditampilkan</p>
+        </div>
 
-  <section class="page-intro container"><p class="eyebrow">KATALOG KAMAR</p><h1>Pilih kamar yang pas.</h1><p>Temukan tipe kamar yang sesuai kebutuhan dan anggaranmu.</p></section>
-  <section class="container section first-section">
-    <div class="filter-bar"><div><label for="filter-kamar">Tipe kamar</label><select id="filter-kamar"><option value="semua">Semua tipe</option><option value="reguler">Reguler</option><option value="kipas">Kipas</option><option value="ac">AC</option></select></div><p id="hasil-filter" aria-live="polite">3 tipe kamar ditampilkan</p></div>
-    <div class="rooms-grid" id="katalog"><article class="room-card" data-tipe="reguler">
-  <figure><img src="assets/img/reguler.webp" width="512" height="512" alt="Ilustrasi kamar Reguler dengan meja belajar dan tempat tidur" loading="lazy"><figcaption>Kamar Reguler · ilustrasi</figcaption></figure>
-  <div class="room-body"><h2 class="judul-kamar">Kamar Reguler</h2><p>Kamar praktis untuk kebutuhan sehari-hari.</p><p class="room-fac">Kasur, meja belajar, lemari, Wi-Fi.</p><p class="price">Rp550.000<span> / bulan</span></p><a class="text-link" href="kontak.html?tipe=reguler">Jadwalkan survei <span aria-hidden="true">→</span></a></div>
-</article>
-<article class="room-card" data-tipe="kipas">
-  <figure><img src="assets/img/kipas.webp" width="512" height="512" alt="Ilustrasi kamar Kipas dengan meja belajar dan tempat tidur" loading="lazy"><figcaption>Kamar Kipas · ilustrasi</figcaption></figure>
-  <div class="room-body"><h2 class="judul-kamar">Kamar Kipas</h2><p>Sirkulasi udara dengan kipas angin.</p><p class="room-fac">Kasur, meja belajar, lemari, kipas, Wi-Fi.</p><p class="price">Rp650.000<span> / bulan</span></p><a class="text-link" href="kontak.html?tipe=kipas">Jadwalkan survei <span aria-hidden="true">→</span></a></div>
-</article>
-<article class="room-card" data-tipe="ac">
-  <figure><img src="assets/img/ac.webp" width="512" height="512" alt="Ilustrasi kamar AC dengan meja belajar dan tempat tidur" loading="lazy"><figcaption>Kamar AC · ilustrasi</figcaption></figure>
-  <div class="room-body"><h2 class="judul-kamar">Kamar AC</h2><p>Pilihan kamar dengan pendingin ruangan.</p><p class="room-fac">Kasur, meja belajar, lemari, AC, Wi-Fi.</p><p class="price">Rp950.000<span> / bulan</span></p><a class="text-link" href="kontak.html?tipe=ac">Jadwalkan survei <span aria-hidden="true">→</span></a></div>
-</article></div>
-  </section>
-  <section class="section soft-section"><div class="container split-content"><div><h2>Ingin melihat kamar lebih dekat?</h2><p>Gunakan formulir survei untuk mencoba memilih jadwal kunjungan. Semua data di situs ini merupakan simulasi, bukan pemesanan nyata.</p><a class="button" href="kontak.html">Ajukan jadwal survei</a></div><figure><img src="assets/img/reguler.webp" width="512" height="512" alt="Ilustrasi kamar dengan meja dan tempat tidur" loading="lazy"><figcaption>Contoh interior kamar reguler.</figcaption></figure></div></section>
+        <div class="rooms-grid" id="katalog">
+          <article class="room-card" data-tipe="reguler">
+            <figure>
+              <img
+                src="assets/img/reguler.webp"
+                width="512"
+                height="512"
+                alt="Ilustrasi kamar Reguler dengan meja belajar dan tempat tidur"
+                loading="lazy"
+              />
+              <figcaption>Kamar Reguler · ilustrasi</figcaption>
+            </figure>
+            <div class="room-body">
+              <h2 class="judul-kamar">Kamar Reguler</h2>
+              <p>Kamar praktis untuk kebutuhan sehari-hari.</p>
+              <p class="room-fac">Kasur, meja belajar, lemari, Wi-Fi.</p>
+              <p class="price">Rp550.000<span> / bulan</span></p>
+              <a
+                class="text-link"
+                href="kontak.html?tipe=reguler"
+                aria-label="Jadwalkan survei kamar Reguler"
+              >
+                Jadwalkan survei <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
 
-  </main>
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div><a class="brand footer-brand" href="index.html">kos borneo<span class="brand-dot">.</span></a><p>Hunian khusus putra di Banjarbaru.</p></div>
-      <div><strong>Jelajahi</strong><a href="tentang.html">Tentang kos</a><a href="kamar.html">Pilihan kamar</a><a href="kontak.html">Kontak & survei</a></div>
-      <div><strong>Pengelola</strong><a href="admin/index.html">Dashboard admin</a><p>Proyek fiktif Kelompok 08 · Pemrograman Web 1</p></div>
-    </div>
-    <div class="container footer-bottom"><span>© Kos Borneo</span><span>Ilustrasi properti dan data simulasi untuk tugas kuliah.</span></div>
-  </footer>
-</body>
+          <article class="room-card" data-tipe="kipas">
+            <figure>
+              <img
+                src="assets/img/kipas.webp"
+                width="512"
+                height="512"
+                alt="Ilustrasi kamar Kipas dengan meja belajar dan tempat tidur"
+                loading="lazy"
+              />
+              <figcaption>Kamar Kipas · ilustrasi</figcaption>
+            </figure>
+            <div class="room-body">
+              <h2 class="judul-kamar">Kamar Kipas</h2>
+              <p>Sirkulasi udara dengan kipas angin.</p>
+              <p class="room-fac">Kasur, meja belajar, lemari, kipas, Wi-Fi.</p>
+              <p class="price">Rp650.000<span> / bulan</span></p>
+              <a
+                class="text-link"
+                href="kontak.html?tipe=kipas"
+                aria-label="Jadwalkan survei kamar Kipas"
+              >
+                Jadwalkan survei <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="room-card" data-tipe="ac">
+            <figure>
+              <img
+                src="assets/img/ac.webp"
+                width="512"
+                height="512"
+                alt="Ilustrasi kamar AC dengan meja belajar dan tempat tidur"
+                loading="lazy"
+              />
+              <figcaption>Kamar AC · ilustrasi</figcaption>
+            </figure>
+            <div class="room-body">
+              <h2 class="judul-kamar">Kamar AC</h2>
+              <p>Pilihan kamar dengan pendingin ruangan.</p>
+              <p class="room-fac">Kasur, meja belajar, lemari, AC, Wi-Fi.</p>
+              <p class="price">Rp950.000<span> / bulan</span></p>
+              <a
+                class="text-link"
+                href="kontak.html?tipe=ac"
+                aria-label="Jadwalkan survei kamar AC"
+              >
+                Jadwalkan survei <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section soft-section">
+        <div class="container split-content">
+          <div>
+            <h2>Ingin melihat kamar lebih dekat?</h2>
+            <p>
+              Gunakan formulir survei untuk mencoba memilih jadwal kunjungan.
+              Semua data di situs ini merupakan simulasi, bukan pemesanan nyata.
+            </p>
+            <a class="button" href="kontak.html">Ajukan jadwal survei</a>
+          </div>
+          <figure>
+            <img
+              src="assets/img/reguler.webp"
+              width="512"
+              height="512"
+              alt="Ilustrasi kamar dengan meja dan tempat tidur"
+              loading="lazy"
+            />
+            <figcaption>Contoh interior kamar reguler.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand footer-brand" href="index.html"
+            >kos borneo<span class="brand-dot">.</span></a
+          >
+          <p>Hunian khusus putra di Banjarbaru.</p>
+        </div>
+        <div>
+          <strong>Jelajahi</strong><a href="tentang.html">Tentang kos</a
+          ><a href="kamar.html">Pilihan kamar</a
+          ><a href="kontak.html">Kontak & survei</a>
+        </div>
+        <div>
+          <strong>Pengelola</strong
+          ><a href="admin/index.html">Dashboard admin</a>
+          <p>Proyek fiktif Kelompok 08 · Pemrograman Web 1</p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© Kos Borneo</span
+        ><span>Ilustrasi properti dan data simulasi untuk tugas kuliah.</span>
+      </div>
+    </footer>
+  </body>
 </html>
