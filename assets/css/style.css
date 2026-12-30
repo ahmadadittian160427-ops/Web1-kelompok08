@@ -44,8 +44,21 @@ h3 { line-height: 1.25; }
 .hero-note { color: var(--warna-muted); font-size: .9rem; }
 .hero-img { aspect-ratio: 4/3; border-radius: 6px; }
 .property-strip { border-block: 1px solid var(--warna-garis); background: #e9ebe3; padding: 26px 0; }
-.strip-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
-.strip-grid > div { border-left: 1px solid #cbd1c4; padding-left: 18px; }
+
+.strip-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+}
+
+.strip-grid > li {
+    border-left: 1px solid #cbd1c4;
+    padding-left: 18px;
+}
+
 .strip-grid strong, .strip-grid span { display: block; }
 .strip-grid strong { color: var(--warna-utama); font-size: 1.05rem; }
 .strip-grid span, .section-heading p { color: var(--warna-muted); font-size: .94rem; }
