@@ -8,6 +8,9 @@
     <script src="assets/js/main.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#konten">
+        Lewati ke konten utama
+    </a>
 
     <header class="site-header">
         <div class="container navbar">
@@ -17,12 +20,17 @@
                 <span>kos borneo<span class="brand-dot">.</span></span>
             </a>
 
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-utama">
+           <button
+                class="menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="menu-utama"
+                aria-label="Buka menu navigasi">
                 Menu
             </button>
 
-            <nav id="menu-utama" class="nav-links">
-                <a href="index.html">Beranda</a>
+            <nav id="menu-utama" class="nav-links" aria-label="Navigasi utama">
+                <a href="index.html" aria-current="page">Beranda</a>
                 <a href="tentang.html">Tentang</a>
                 <a href="kamar.html">Kamar</a>
                 <a href="kontak.html">Kontak</a>
