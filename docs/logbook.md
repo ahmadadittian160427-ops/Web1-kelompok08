@@ -6,7 +6,7 @@ Isi sesuai kejadian yang sebenarnya, minimal satu entri per minggu.
 
 | Anggota | Pekerjaan yang benar-benar dilakukan | Kendala | Rencana berikut |
 | --- | --- | --- | --- |
-| A | | | |
+| A (Ahmad Adittian) | Menyempurnakan halaman Beranda, memperbaiki navigasi dan aksesibilitas, mengoptimalkan gambar, memperbaiki tampilan responsif, melakukan 10 commit bermakna, mempublikasikan website melalui GitHub Pages, dan memperbarui README. | Layanan W3C HTML Validator sedang mengalami gangguan dan belum dapat digunakan. | Melanjutkan pemeriksaan HTML, menguji responsivitas, Console, keyboard, dan Lighthouse. | | |
 | B (Muhammad Nazmi Noor Abdhie) | Merapikan halaman Tentang, Kamar, Dashboard Laporan, dan CSS publik. Menguji responsivitas. Mengembangkan filter kamar melalui URL, fitur unduh CSV, integrasi tabel perbandingan kamar, aksesibilitas tautan survei, serta dokumentasi pengujian. | Duplikasi kode JavaScript dan judul kolom tabel yang sempat terhapus. Keduanya sudah diperbaiki. | Push branch fitur/anggota-b, membuat Pull Request, dan melakukan pengujian akhir bersama kelompok. |
 | C | | | |
 
