@@ -7,7 +7,12 @@ document.addEventListener("DOMContentLoaded", () => {
   if (menu && nav) {
     menu.addEventListener("click", () => {
       const terbuka = nav.classList.toggle("open");
+
       menu.setAttribute("aria-expanded", String(terbuka));
+      menu.setAttribute(
+        "aria-label",
+        terbuka ? "Tutup menu navigasi" : "Buka menu navigasi"
+      );
     });
   }
 
