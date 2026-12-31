@@ -5,7 +5,7 @@
     -kelompok : 08
     -Proyek : Kos Borneo
     -Mata Kuliah: Pemrograman Web 1
-    -Tanggal Mengujian : 31 Desember 2026
+    -Tanggal Pengujian : 31 Desember 2026
 
 ## 1. Ruang lingkup
 
