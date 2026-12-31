@@ -1,103 +1,106 @@
-// JavaScript publik: menu, filter kamar, dan simulasi formulir.
-document.addEventListener("DOMContentLoaded", () => {
-  // Menu navigasi
-  const menu = document.querySelector(".menu-toggle");
-  const nav = document.getElementById("menu-utama");
+// VALIDASI FORMULIR SURVEI KOS BORNEO
 
-  if (menu && nav) {
-    menu.addEventListener("click", () => {
-      const terbuka = nav.classList.toggle("open");
+const formSurvei = document.getElementById("form-survei");
 
-      menu.setAttribute("aria-expanded", String(terbuka));
-      menu.setAttribute(
-        "aria-label",
-        terbuka ? "Tutup menu navigasi" : "Buka menu navigasi"
+if (formSurvei) {
+  const nama = document.getElementById("nama");
+  const telepon = document.getElementById("telepon");
+  const tanggal = document.getElementById("tanggal");
+  const pesanForm = document.getElementById("pesan-form");
+
+  // Mengambil tanggal hari ini
+  function tanggalHariIni() {
+    const sekarang = new Date();
+    const tahun = sekarang.getFullYear();
+    const bulan = String(sekarang.getMonth() + 1).padStart(2, "0");
+    const hari = String(sekarang.getDate()).padStart(2, "0");
+
+    return `${tahun}-${bulan}-${hari}`;
+  }
+
+  // Membatasi tanggal survei agar tidak memilih tanggal lampau
+  tanggal.min = tanggalHariIni();
+
+  // VALIDASI NAMA
+  function validasiNama() {
+    const nilai = nama.value.trim();
+
+    if (nilai === "") {
+      nama.setCustomValidity("Nama wajib diisi.");
+    } else if (nilai.length < 2) {
+      nama.setCustomValidity("Nama minimal terdiri dari 2 karakter.");
+    } else if (nilai.length > 60) {
+      nama.setCustomValidity("Nama maksimal 60 karakter.");
+    } else if (!/^[\p{L}\s.'-]+$/u.test(nilai)) {
+      nama.setCustomValidity(
+        "Nama hanya boleh menggunakan huruf, spasi, titik, apostrof, dan tanda hubung."
       );
-    });
+    } else {
+      nama.setCustomValidity("");
+    }
   }
 
-  // Filter tipe kamar
-  const filter = document.getElementById("filter-kamar");
+  // VALIDASI NOMOR TELEPON
+  function validasiTelepon() {
+    const nilai = telepon.value.trim();
 
-  if (filter) {
-    const kartu = document.querySelectorAll("#katalog .room-card");
-    const hasil = document.getElementById("hasil-filter");
-
-    function tampilkanKamar() {
-      let jumlah = 0;
-
-      kartu.forEach((item) => {
-        const cocok =
-          filter.value === "semua" || item.dataset.tipe === filter.value;
-
-        item.hidden = !cocok;
-
-        if (cocok) jumlah++;
-      });
-
-      hasil.textContent = jumlah + " tipe kamar ditampilkan";
+    if (nilai === "") {
+      telepon.setCustomValidity("Nomor telepon wajib diisi.");
+    } else if (!/^[0-9]{8,15}$/.test(nilai)) {
+      telepon.setCustomValidity(
+        "Nomor telepon harus terdiri dari 8 sampai 15 digit angka."
+      );
+    } else {
+      telepon.setCustomValidity("");
     }
-
-    const pilihan = new URLSearchParams(location.search).get("tipe");
-
-    if (["reguler", "kipas", "ac"].includes(pilihan)) {
-      filter.value = pilihan;
-    }
-
-    tampilkanKamar();
-
-    filter.addEventListener("change", () => {
-      tampilkanKamar();
-
-      const url = new URL(location.href);
-
-      if (filter.value === "semua") {
-        url.searchParams.delete("tipe");
-      } else {
-        url.searchParams.set("tipe", filter.value);
-      }
-
-      history.replaceState(null, "", url);
-    });
   }
 
-  // Formulir pengajuan survei
-  const form = document.getElementById("form-survei");
+  // VALIDASI TANGGAL SURVEI
+  function validasiTanggal() {
+    const nilai = tanggal.value;
+    const hariIni = tanggalHariIni();
 
-  if (form) {
-    const tipe = document.getElementById("tipe");
-    const pilihan = new URLSearchParams(location.search).get("tipe");
+    if (nilai === "") {
+      tanggal.setCustomValidity("Tanggal survei wajib dipilih.");
+    } else if (nilai < hariIni) {
+      tanggal.setCustomValidity(
+        "Tanggal survei tidak boleh memilih tanggal yang sudah lewat."
+      );
+    } else {
+      tanggal.setCustomValidity("");
+    }
+  }
 
-    if (["reguler", "kipas", "ac"].includes(pilihan)) {
-      tipe.value = pilihan;
+  // Validasi ketika pengguna selesai mengisi input
+  nama.addEventListener("input", validasiNama);
+  telepon.addEventListener("input", validasiTelepon);
+  tanggal.addEventListener("change", validasiTanggal);
+
+  // Validasi ketika formulir dikirim
+  formSurvei.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    validasiNama();
+    validasiTelepon();
+    validasiTanggal();
+
+    // Memeriksa seluruh input formulir
+    if (!formSurvei.checkValidity()) {
+      formSurvei.reportValidity();
+
+      pesanForm.textContent =
+        "Periksa kembali data yang kamu masukkan.";
+
+      return;
     }
 
-    const tanggal = document.getElementById("tanggal");
-    const hariIni = new Date();
+    // Jika semua data benar
+    pesanForm.textContent =
+      "Berhasil! Data simulasi survei sudah valid.";
 
-    tanggal.min = [
-      hariIni.getFullYear(),
-      String(hariIni.getMonth() + 1).padStart(2, "0"),
-      String(hariIni.getDate()).padStart(2, "0"),
-    ].join("-");
+    formSurvei.reset();
 
-    const pesan = document.getElementById("pesan-form");
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      if (!form.checkValidity() || !form.nama.value.trim()) {
-        pesan.textContent = "Periksa kembali isian wajib dan format data.";
-        pesan.className = "error";
-        form.reportValidity();
-        return;
-      }
-
-      pesan.textContent =
-        "Simulasi pengajuan berhasil. Tidak ada data yang dikirim ke pengelola.";
-
-      pesan.className = "success";
-      form.reset();
-    });
-  }
-});
+    // Memperbarui batas tanggal setelah formulir direset
+    tanggal.min = tanggalHariIni();
+  });
+}
