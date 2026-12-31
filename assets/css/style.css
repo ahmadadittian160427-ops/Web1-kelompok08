@@ -210,7 +210,7 @@ h3 {
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding-left: 0;
 }
 .strip-grid > li {
