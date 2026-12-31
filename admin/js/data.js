@@ -175,6 +175,20 @@ function tampilLaporan() {
     kategori, daftar.length, "pembayaran");
   isi("ringkasan-status", kategori.map(item => item.label + ": " + item.nilai + " orang").join(" · ") + ".");
 }
+function validasiNama(nama) {
+  return /^[A-Za-zÀ-ÖØ-öø-ÿ'’ .-]{2,60}$/.test(nama.trim());
+}
+function tanggalMasukValid(tanggal) {
+  // Input type=date mengirim YYYY-MM-DD. Validasi format dan tanggal kalender.
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggal)) return false;
+  const [tahun, bulan, hari] = tanggal.split("-").map(Number);
+  const dipilih = new Date(tahun, bulan - 1, hari);
+  // Tolak tanggal yang tidak nyata, misalnya 31 Februari.
+  if (dipilih.getFullYear() !== tahun || dipilih.getMonth() !== bulan - 1 || dipilih.getDate() !== hari) return false;
+  const now = new Date();
+  const hariIni = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return dipilih <= hariIni;
+}
 function initData() {
   const tbody = document.getElementById("tabel-penghuni");
   if (!tbody) return;
@@ -261,6 +275,14 @@ function initData() {
   cari.addEventListener("input",render);
   status.addEventListener("change",render);
   tipe.addEventListener("change",render);
+  const resetFilter = document.getElementById("reset-filter");
+  if (resetFilter) resetFilter.addEventListener("click", () => {
+    cari.value = "";
+    status.value = "";
+    tipe.value = "";
+    render();
+    resetFilter.focus();
+  });
   function toast(teks) {
     isi("toast-pesan",teks);
     bootstrap.Toast.getOrCreateInstance(document.getElementById("toast-data")).show();
@@ -288,6 +310,10 @@ function initData() {
   const hapus = document.getElementById("modalHapus");
   const formTambah = document.getElementById("form-tambah");
   const formEdit = document.getElementById("form-edit");
+  const now = new Date();
+  const maxTanggal = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
+  formTambah.tanggal.max = maxTanggal;
+  formEdit.tanggal.max = maxTanggal;
   tambah.addEventListener("show.bs.modal",()=>{
     formTambah.reset();
     pilihanKamar(formTambah.kamar,"");
@@ -314,15 +340,21 @@ function initData() {
     event.preventDefault();
     const form = event.target;
     const nomor = form.kamar.value;
-    if (!form.checkValidity() || !form.nama.value.trim()) {
-      alertForm(kind,"Isi semua data dengan benar.");
+    const nama = form.nama.value.trim();
+    if (!validasiNama(nama)) {
+      alertForm(kind,"Nama wajib diisi, 2–60 karakter, dan hanya boleh berisi huruf, spasi, titik, apostrof, atau tanda hubung.");
+      form.nama.focus();
+      return;
+    }
+    if (!form.checkValidity() || !tanggalMasukValid(form.tanggal.value) || !form.status.value) {
+      alertForm(kind,"Periksa tanggal masuk (tidak boleh di masa depan), kamar, dan status sewa.");
       return;
     }
     if (!kamarMaster.some(k=>k.nomor===nomor) || daftar.some(p=>p.kamar===nomor && p.kamar!==lama)) {
       alertForm(kind,"Nomor kamar tidak tersedia atau sudah terisi.");
       return;
     }
-    const baru = { kamar: nomor, nama: form.nama.value.trim(), tanggal: form.tanggal.value, status: form.status.value };
+    const baru = { kamar: nomor, nama, tanggal: form.tanggal.value, status: form.status.value };
     if (kind === "edit") {
       const index = daftar.findIndex(p=>p.kamar===lama);
       if (index < 0) { alertForm(kind,"Data tidak ditemukan."); return; }
@@ -336,6 +368,11 @@ function initData() {
   formTambah.addEventListener("submit",e=>prosesSimpan(e,"tambah",tambah,""));
   formEdit.addEventListener("submit",e=>prosesSimpan(e,"edit",edit,kamarEdit));
   document.getElementById("konfirmasi-hapus").addEventListener("click",()=>{
+    if (!kamarHapus || !daftar.some(p => p.kamar === kamarHapus)) {
+      bootstrap.Modal.getOrCreateInstance(hapus).hide();
+      toast("Data penghuni tidak ditemukan atau sudah dihapus.");
+      return;
+    }
     daftar = daftar.filter(p=>p.kamar!==kamarHapus);
     const tersimpan = simpanData();
     render();
@@ -344,13 +381,13 @@ function initData() {
   });
   document.getElementById("konfirmasi-reset").addEventListener("click",()=>{
     daftar = dataBaru();
-    simpanData();
+    const tersimpan = simpanData();
     cari.value = status.value = tipe.value = "";
     kolomSort = "kamar";
     arahSort = 1;
     render();
     bootstrap.Modal.getOrCreateInstance(document.getElementById("modalReset")).hide();
-    toast("Data demo dikembalikan.");
+    toast(tersimpan ? "Data demo dikembalikan." : "Data demo direset sementara; penyimpanan browser tidak tersedia.");
   });
   render();
 }
