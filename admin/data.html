@@ -71,5 +71,65 @@
       </main>
     </div>
   </div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const tabel = document.getElementById("tabel-penghuni");
+    const resetButton = document.getElementById("reset-filter");
+
+    function periksaHasil() {
+        const data = Array.from(tabel.children)
+            .filter(row => !row.classList.contains("empty-state-row"));
+
+        const kosong = data.length === 0;
+
+        let emptyRow = tabel.querySelector(".empty-state-row");
+
+        if (kosong && !emptyRow) {
+            emptyRow = document.createElement("tr");
+            emptyRow.className = "empty-state-row";
+
+            emptyRow.innerHTML = `
+                <td colspan="7" class="empty-state">
+                    <div class="empty-state-icon">
+                        🔍
+                    </div>
+
+                    <h3>Penghuni Tidak Ditemukan</h3>
+
+                    <p>
+                        Maaf, data penghuni yang kamu cari
+                        tidak tersedia. Coba gunakan kata kunci
+                        atau filter yang berbeda.
+                    </p>
+
+                    <button type="button"
+                        class="btn btn-primary"
+                        id="empty-reset">
+                        ↻ Reset Pencarian
+                    </button>
+                </td>
+            `;
+
+            tabel.appendChild(emptyRow);
+        } else if (!kosong && emptyRow) {
+            emptyRow.remove();
+        }
+    }
+
+    const observer = new MutationObserver(periksaHasil);
+
+    observer.observe(tabel, {
+        childList: true
+    });
+
+    periksaHasil();
+
+    tabel.addEventListener("click", function (event) {
+        if (event.target.closest("#empty-reset")) {
+            resetButton.click();
+        }
+    });
+});
+</script>
 </body>
 </html>
