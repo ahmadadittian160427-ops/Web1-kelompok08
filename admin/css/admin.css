@@ -134,3 +134,52 @@ th[aria-sort] .sort-indicator { color: var(--bs-body-color); font-weight: 700; }
 [data-bs-theme="dark"] .btn-outline-danger { --bs-btn-color: #f3a39b; --bs-btn-border-color: #e18e84; }
 [data-bs-theme="dark"] .skip-link { background: #222e26; color: #edf0eb; }
 [data-bs-theme="dark"] :focus-visible { outline-color: #e1b28c; }
+/* Tampilan ketika hasil pencarian kosong */
+.empty-state {
+    text-align: center;
+    padding: 55px 20px !important;
+    background: var(--bs-tertiary-bg);
+    border-radius: 12px;
+}
+
+.empty-state-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bs-secondary-bg);
+    border-radius: 50%;
+    font-size: 32px;
+}
+
+.empty-state h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--bs-body-color);
+}
+
+.empty-state p {
+    color: var(--bs-secondary-color);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.empty-state .btn {
+    border-radius: 8px;
+    padding: 9px 20px;
+}
+
+@media (max-width: 576px) {
+    .empty-state {
+        padding: 35px 12px !important;
+    }
+
+    .empty-state-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 27px;
+    }
+}
